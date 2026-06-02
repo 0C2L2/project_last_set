@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Last Set Live</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="dot"></span>
+        <div>
+          <div class="title">The Last Set Live</div>
+          <div class="subtitle">Web app + Gazebo demo</div>
+        </div>
+      </div>
+      <div class="status" id="status">Disconnected</div>
+    </header>
+
+    <main class="layout">
+      <section class="card">
+        <h2>Workout Live</h2>
+        <div class="grid">
+          <div>
+            <div class="label">Exercise</div>
+            <div class="value" id="exercise">--</div>
+          </div>
+          <div>
+            <div class="label">Reps</div>
+            <div class="value" id="reps">0</div>
+          </div>
+          <div>
+            <div class="label">Feedback</div>
+            <div class="value" id="feedback">--</div>
+          </div>
+          <div>
+            <div class="label">Updated</div>
+            <div class="value" id="updated">--</div>
+          </div>
+        </div>
+        <div class="angles" id="angles"></div>
+      </section>
+
+      <section class="card">
+        <h2>Gazebo View</h2>
+        <div class="arena">
+          <div class="arena-label">Gym Floor</div>
+          <div class="robot" id="robot"></div>
+          <div class="hint">Robot position is updated by the Gazebo adapter.</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Camera Feed</h2>
+        <div class="camera-wrap">
+          <img id="cameraFrame" alt="camera feed" />
+        </div>
+        <div class="note">Source: <span class="mono">/frame</span> from the backend.</div>
+      </section>
+
+      <section class="card">
+        <h2>Connection</h2>
+        <div class="connection">
+          <label for="wsUrl">WebSocket URL</label>
+          <input id="wsUrl" type="text" value="ws://localhost:8000/ws" />
+          <button id="connectBtn">Connect</button>
+        </div>
+        <div class="note">
+          Tip: If the web app runs on another device, replace <span class="mono">localhost</span> with the backend host IP.
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
